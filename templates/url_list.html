@@ -1,0 +1,63 @@
+{% extends "user_base.html" %}
+
+{% block title %}Generated URLs | Shortener Pro{% endblock %}
+{% block nav_urls %}active{% endblock %}
+{% block page_title %}URL Library{% endblock %}
+
+{% block content %}
+<article class="panel card-elevated table-card">
+    <div class="panel-head table-head">
+        <h3>All Generated URLs</h3>
+        <a href="{% url 'url_generate' %}" class="btn btn-primary btn-sm">Generate URL</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="url-table">
+            <thead>
+                <tr>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Visibility</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>sho.rt/pro-launch</td>
+                    <td>https://product.example.com/launch-campaign-q2</td>
+                    <td>
+                        <button type="button" class="icon-btn toggle-visibility" data-state="public" aria-label="Public" title="Public">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                    <td><button type="button" class="icon-btn">Edit</button></td>
+                    <td><button type="button" class="icon-btn danger">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>sho.rt/brand-kit</td>
+                    <td>https://cdn.example.com/resources/brand-guidelines</td>
+                    <td>
+                        <button type="button" class="icon-btn toggle-visibility" data-state="private" aria-label="Private" title="Private">
+                            <i class="fas fa-eye-slash"></i>
+                        </button>
+                    </td>
+                    <td><button type="button" class="icon-btn">Edit</button></td>
+                    <td><button type="button" class="icon-btn danger">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>sho.rt/summer-offer</td>
+                    <td>https://example.com/marketing/summer-offer-page</td>
+                    <td>
+                        <button type="button" class="icon-btn toggle-visibility" data-state="public" aria-label="Public" title="Public">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                    <td><button type="button" class="icon-btn">Edit</button></td>
+                    <td><button type="button" class="icon-btn danger">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</article>
+{% endblock %}

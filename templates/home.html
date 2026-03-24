@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block title %}Shortener Pro | URL Shortener Platform{% endblock %}
+{% block body_class %}marketing-page{% endblock %}
+
+{% block body %}
+<!-- Navigation Header -->
+<header class="hero-header">
+    <div class="container nav-container">
+        <div class="nav-left">
+            <a href="{% url 'home' %}" class="brand-logo">
+                <i class="fas fa-link"></i>
+                <span>Shortener<span class="brand-accent">Pro</span></span>
+            </a>
+        </div>
+        <nav class="main-nav">
+            <a href="#solutions" class="nav-link">Features</a>
+            <a href="#case-studies" class="nav-link">Use Cases</a>
+            <a href="#pricing" class="nav-link">Pricing</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-right">
+            <a href="{% url 'signup' %}" class="btn-primary">
+                <i class="fas fa-rocket"></i>
+                Register
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                <span>[ URL SHORTENER ]</span>
+            </div>
+            <h1 class="hero-title">
+                Smart links for every
+                <span class="gradient-text">campaign and team.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Create branded short URLs, track click performance, and manage links from one simple dashboard.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'signup' %}" class="btn-primary btn-large">
+                    <i class="fas fa-play-circle"></i>
+                    Create Account
+                </a>
+                <a href="{% url 'dashboard' %}" class="btn-secondary btn-large">
+                    <i class="fas fa-eye"></i>
+                    View Dashboard
+                </a>
+            </div>
+            <div class="hero-testimonial">
+                <div class="testimonial-avatar">
+                    <img src="https://picsum.photos/seed/avatar1/50/50.jpg" alt="Mila S.">
+                </div>
+                <div class="testimonial-content">
+                    <p>"We launched clean tracking links in minutes for every campaign."</p>
+                    <span>Mila S. - Marketing Lead</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+            <div class="hero-graphic">
+                <div class="circular-pattern">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                    <div class="center-core">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Solutions Section -->
+<section id="solutions" class="solutions-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-cube"></i>
+                <span>[ FEATURES ]</span>
+            </div>
+            <h2 class="section-title">Everything needed to manage short URLs</h2>
+            <p class="section-subtitle">
+                Shorten links, organize campaigns, and monitor real-time engagement across channels.
+            </p>
+        </div>
+        <div class="solutions-grid">
+            <div class="solution-card featured">
+                <div class="solution-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <h3>Instant URL Shortening</h3>
+                <p>Create clean and secure short links in seconds for social posts, ads, and email campaigns.</p>
+                <div class="solution-features">
+                    <span><i class="fas fa-check"></i> One-click shorten</span>
+                    <span><i class="fas fa-check"></i> Custom aliases</span>
+                </div>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Advanced Analytics</h3>
+                <p>Track clicks, location, referrers, and top-performing links with detailed reports.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Campaign Tracking</h3>
+                <p>Group links by campaign and measure performance from launch to conversion.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Link Security</h3>
+                <p>Control access, monitor suspicious traffic, and keep shared links safe for users.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Case Studies Section -->
+<section id="case-studies" class="case-studies-section">
+    <div class="container">
+        <h2 class="section-title-large">See Our Platform in <span class="gradient-text">Action</span></h2>
+        <div class="case-study-showcase">
+            <div class="case-study-item">
+                <div class="case-study-image">
+                    <img src="https://picsum.photos/seed/case1/600/400.jpg" alt="Case Study">
+                </div>
+                <div class="case-study-content">
+                    <h3>Global Campaign Link Management</h3>
+                    <p>How a fast-growing brand centralized short links and improved campaign reporting.</p>
+                    <div class="case-study-stats">
+                        <span><i class="fas fa-arrow-up"></i> 180% click growth</span>
+                        <span><i class="fas fa-clock"></i> 300+ hours saved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Section -->
+<section class="trust-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>[ TRUST FACTORS ]</span>
+            </div>
+            <h2 class="section-title">Why Teams <span class="gradient-text">Choose Us</span></h2>
+        </div>
+        <div class="trust-grid">
+            <div class="trust-card">
+                <div class="trust-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h4>[ PROVEN SCALE ]</h4>
+                <p>Millions of redirects handled</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h4>[ EASY SETUP ]</h4>
+                <p>Works with your existing workflow</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h4>[ FLEXIBLE CONTROL ]</h4>
+                <p>Custom links and team-level access</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h4>[ RELIABLE SUPPORT ]</h4>
+                <p>Fast help when your team needs it</p>
+            </div>
+        </div>
+        <div class="trusted-by">
+            <p>Trusted by teams in SaaS, retail, media, and e-commerce</p>
+            <div class="logo-grid">
+                <div class="logo-placeholder">Logoipsum</div>
+                <div class="logo-placeholder">Logoipsum</div>
+                <div class="logo-placeholder">Logoipsum</div>
+                <div class="logo-placeholder">Logoipsum</div>
+                <div class="logo-placeholder">Logoipsum</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-quote-left"></i>
+                <span>[ TESTIMONIALS ]</span>
+            </div>
+            <h2 class="section-title">What Our Clients <span class="gradient-text">Say</span></h2>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testimonial-item active">
+                <blockquote>
+                    "Our marketing team now creates and tracks every short URL in one place. Reporting is faster and campaign performance is much easier to improve."
+                </blockquote>
+                <div class="testimonial-author">
+                    <img src="https://picsum.photos/seed/author1/60/60.jpg" alt="Mila S.">
+                    <div>
+                        <h4>Mila S.</h4>
+                        <p>Marketing Lead</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <button class="nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="nav-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} <!-- Pricing Section -->
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Pricing</h2>
+            <div class="billing-toggle">
+                <button class="toggle-btn active" data-billing="monthly">Monthly</button>
+                <button class="toggle-btn" data-billing="yearly">Yearly -15%</button>
+            </div>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Starter</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount">99</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Unlimited short links</li>
+                    <li><i class="fas fa-check"></i> Public/private controls</li>
+                    <li><i class="fas fa-check"></i> Basic analytics dashboard</li>
+                    <li><i class="fas fa-check"></i> Email support</li>
+                </ul>
+                <a href="{% url 'signup' %}" class="btn btn-outline">Choose Starter</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="popular-badge">
+                    <i class="fas fa-star"></i>
+                    Most Popular
+                </div>
+                <div class="pricing-header">
+                    <h3>Growth</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount">299</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Everything in Starter</li>
+                    <li><i class="fas fa-check"></i> Branded links and custom slugs</li>
+                    <li><i class="fas fa-check"></i> Advanced attribution insights</li>
+                    <li><i class="fas fa-check"></i> Priority support</li>
+                </ul>
+                <a href="{% url 'signup' %}" class="btn-primary">Choose Growth</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Enterprise</h3>
+                    <div class="price">
+                        <span class="amount">Custom</span>
+                        <span class="period">pricing</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Dedicated account team</li>
+                    <li><i class="fas fa-check"></i> SLA + SSO + audit logs</li>
+                    <li><i class="fas fa-check"></i> Custom integrations</li>
+                    <li><i class="fas fa-check"></i> 24/7 strategic support</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section> {% endcomment %}
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="section-badge">
+                    <i class="fas fa-envelope"></i>
+                    <span>[ CONTACT US ]</span>
+                </div>
+                <h2 class="section-title">Ready to improve your short-link workflow?</h2>
+                <p class="section-subtitle">Tell us what you need and we will help you set up quickly.</p>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="mail@site.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your goals" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-large btn-block">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <i class="fas fa-link"></i>
+                    <span>Shortener<span class="brand-accent">Pro</span></span>
+                </div>
+                <p>hello@shortenerpro.com</p>
+            </div>
+            <div class="footer-links">
+                <a href="#solutions">Features</a>
+                <a href="#case-studies">Use Cases</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShortenerPro. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}

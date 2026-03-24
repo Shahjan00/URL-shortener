@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Shortener Pro{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<main class="auth-layout">
+    <div class="auth-background">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+    
+    <section class="auth-panel reveal-up">
+        <a href="{% url 'home' %}" class="brand-logo auth-logo">
+            <i class="fas fa-link"></i>
+            <span>Shortener<span class="brand-accent">Pro</span></span>
+        </a>
+        
+        <div class="auth-header">
+            <h1>Welcome back</h1>
+            <p>Sign in to access your dashboard, links, and analytics.</p>
+        </div>
+
+        <form class="auth-form" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Work Email
+                </label>
+                <input id="email" type="email" name="email" placeholder="you@company.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i>
+                    Password
+                </label>
+                <input id="password" type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="auth-row">
+                <label class="checkbox-row">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Keep me signed in
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary btn-large btn-block">
+                <i class="fas fa-sign-in-alt"></i>
+                Login to Dashboard
+            </button>
+        </form>
+
+        <div class="auth-divider">
+            <span>or continue with</span>
+        </div>
+
+        <div class="social-login">
+            <button type="button" class="btn-social">
+                <i class="fab fa-google"></i>
+                Google
+            </button>
+            <button type="button" class="btn-social">
+                <i class="fab fa-github"></i>
+                GitHub
+            </button>
+        </div>
+
+        <p class="auth-foot">
+            No account? 
+            <a href="{% url 'signup' %}" class="auth-link">
+                Create one
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </p>
+    </section>
+</main>
+{% endblock %}

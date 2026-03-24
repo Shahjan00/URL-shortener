@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <aside class="app-sidebar">
+        <a href="{% url 'dashboard' %}" class="brand-logo sidebar-logo">
+            <i class="fas fa-link"></i>
+            <span>Shortener<span class="brand-accent">Pro</span></span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="{% block nav_dashboard %}{% endblock %}">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </a>
+            <a href="{% url 'url_list' %}" class="{% block nav_urls %}{% endblock %}">
+                <i class="fas fa-list"></i>
+                URL List
+            </a>
+            <a href="{% url 'url_generate' %}" class="{% block nav_new_url %}{% endblock %}">
+                <i class="fas fa-plus-circle"></i>
+                Create New URL
+            </a>
+            <a href="#">
+                <i class="fas fa-chart-bar"></i>
+                Analytics
+            </a>
+            <a href="#">
+                <i class="fas fa-users"></i>
+                Team
+            </a>
+            <a href="#">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </nav>
+        <div class="sidebar-note">
+            <div class="plan-badge">
+                <i class="fas fa-crown"></i>
+                <span>Growth plan</span>
+            </div>
+            <h4>Pro Workspace</h4>
+            <small>2.4M monthly redirects</small>
+        </div>
+    </aside>
+
+    <div class="app-content-wrap">
+        <header class="app-topbar">
+            <div>
+                <p class="small-label">Workspace</p>
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-outline" type="button">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+                <a href="{% url 'home' %}" class="btn-primary">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="app-main-content">
+            {% block content %}{% endblock %}
+        </section>
+    </div>
+</div>
+{% endblock %}

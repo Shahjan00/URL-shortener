@@ -1,0 +1,31 @@
+{% extends "user_base.html" %}
+
+{% block title %}Generate URL | Shortener Pro{% endblock %}
+{% block nav_new_url %}active{% endblock %}
+{% block page_title %}Create Short URL{% endblock %}
+
+{% block content %}
+<article class="panel card-elevated create-card">
+    <div class="panel-head">
+        <h3>Generate New URL</h3>
+        <span class="chip">Real-time preview</span>
+    </div>
+
+    <form class="generate-form" method="post">
+        {% csrf_token %}
+        <label for="long-url">Destination URL</label>
+        <div class="input-row">
+            <input id="long-url" type="url" name="long_url" placeholder="https://example.com/landing-page">
+            <button class="btn btn-primary" type="button" id="generateBtn">Generate</button>
+        </div>
+    </form>
+
+    <div class="generated-panel" id="generatedBox">
+        <small>Generated short URL</small>
+        <div class="generated-url-row">
+            <span id="resultUrl">https://sho.rt/pro-demo</span>
+            <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="#resultUrl">Copy</button>
+        </div>
+    </div>
+</article>
+{% endblock %}
