@@ -5,7 +5,7 @@
 {% block body %}
 <div class="app-layout">
     <aside class="app-sidebar">
-        <a href="{% url 'dashboard' %}" class="brand-logo sidebar-logo">
+        <a href="{% url 'home' %}" class="brand-logo sidebar-logo">
             <i class="fas fa-link"></i>
             <span>Shortener<span class="brand-accent">Pro</span></span>
         </a>
@@ -21,14 +21,6 @@
             <a href="{% url 'url_generate' %}" class="{% block nav_new_url %}{% endblock %}">
                 <i class="fas fa-plus-circle"></i>
                 Create New URL
-            </a>
-            <a href="#">
-                <i class="fas fa-chart-bar"></i>
-                Analytics
-            </a>
-            <a href="#">
-                <i class="fas fa-users"></i>
-                Team
             </a>
             <a href="#">
                 <i class="fas fa-cog"></i>
@@ -52,11 +44,8 @@
                 <h1>{% block page_title %}Dashboard{% endblock %}</h1>
             </div>
             <div class="topbar-actions">
-                <button class="btn btn-outline" type="button">
-                    <i class="fas fa-download"></i>
-                    Export
-                </button>
-                <a href="{% url 'home' %}" class="btn-primary">
+                
+                <a href="{% url 'logout' %}" class="btn-primary">
                     <i class="fas fa-sign-out-alt"></i>
                     Logout
                 </a>

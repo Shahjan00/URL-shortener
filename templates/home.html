@@ -14,16 +14,23 @@
             </a>
         </div>
         <nav class="main-nav">
+            <a href="#home" class="nav-link">Home</a>
             <a href="#solutions" class="nav-link">Features</a>
             <a href="#case-studies" class="nav-link">Use Cases</a>
-            <a href="#pricing" class="nav-link">Pricing</a>
             <a href="#contact" class="nav-link">Contact</a>
         </nav>
         <div class="nav-right">
+            {% if request.user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="btn-primary">
+                <i class="fas fa-rocket"></i>
+                Dashboard
+            </a>
+            {% else %}
             <a href="{% url 'signup' %}" class="btn-primary">
                 <i class="fas fa-rocket"></i>
                 Register
             </a>
+            {% endif %}
             <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
                 <span></span>
                 <span></span>
@@ -34,7 +41,7 @@
 </header>
 
 <!-- Hero Section -->
-<section class="hero-section">
+<section class="hero-section" id="home">
     <div class="container hero-container">
         <div class="hero-content">
             <div class="hero-badge">
@@ -49,24 +56,23 @@
                 Create branded short URLs, track click performance, and manage links from one simple dashboard.
             </p>
             <div class="hero-actions">
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'url_generate' %}" class="btn-primary btn-large">
+                    <i class="fas fa-play-circle"></i>
+                    Create New Link
+                </a>
+                {% else %}
                 <a href="{% url 'signup' %}" class="btn-primary btn-large">
                     <i class="fas fa-play-circle"></i>
                     Create Account
                 </a>
+                {% endif %}
                 <a href="{% url 'dashboard' %}" class="btn-secondary btn-large">
                     <i class="fas fa-eye"></i>
                     View Dashboard
                 </a>
             </div>
-            <div class="hero-testimonial">
-                <div class="testimonial-avatar">
-                    <img src="https://picsum.photos/seed/avatar1/50/50.jpg" alt="Mila S.">
-                </div>
-                <div class="testimonial-content">
-                    <p>"We launched clean tracking links in minutes for every campaign."</p>
-                    <span>Mila S. - Marketing Lead</span>
-                </div>
-            </div>
+            
         </div>
         <div class="hero-visual">
             <div class="floating-orb orb-1"></div>
@@ -118,13 +124,7 @@
                 <h3>Advanced Analytics</h3>
                 <p>Track clicks, location, referrers, and top-performing links with detailed reports.</p>
             </div>
-            <div class="solution-card">
-                <div class="solution-icon">
-                    <i class="fas fa-bullseye"></i>
-                </div>
-                <h3>Campaign Tracking</h3>
-                <p>Group links by campaign and measure performance from launch to conversion.</p>
-            </div>
+            
             <div class="solution-card">
                 <div class="solution-icon">
                     <i class="fas fa-shield-alt"></i>
@@ -200,13 +200,7 @@
         </div>
         <div class="trusted-by">
             <p>Trusted by teams in SaaS, retail, media, and e-commerce</p>
-            <div class="logo-grid">
-                <div class="logo-placeholder">Logoipsum</div>
-                <div class="logo-placeholder">Logoipsum</div>
-                <div class="logo-placeholder">Logoipsum</div>
-                <div class="logo-placeholder">Logoipsum</div>
-                <div class="logo-placeholder">Logoipsum</div>
-            </div>
+
         </div>
     </div>
 </section>
@@ -357,9 +351,9 @@
                 <p>hello@shortenerpro.com</p>
             </div>
             <div class="footer-links">
+                <a href="#home">Home</a>
                 <a href="#solutions">Features</a>
                 <a href="#case-studies">Use Cases</a>
-                <a href="#pricing">Pricing</a>
                 <a href="#contact">Contact</a>
             </div>
             <div class="footer-bottom">

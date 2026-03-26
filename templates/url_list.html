@@ -18,23 +18,30 @@
                     <th>Source</th>
                     <th>Destination</th>
                     <th>Visibility</th>
-                    <th>Edit</th>
+                    {% comment %} <th>Edit</th> {% endcomment %}
                     <th>Delete</th>
                 </tr>
             </thead>
             <tbody>
+                {% for link in links %}
                 <tr>
-                    <td>sho.rt/pro-launch</td>
-                    <td>https://product.example.com/launch-campaign-q2</td>
+                    <td>{{ link.short_code }}</td>
+                    <td>{{ link.original_url }}</td>
                     <td>
-                        <button type="button" class="icon-btn toggle-visibility" data-state="public" aria-label="Public" title="Public">
+
+                        <a  class="icon-btn toggle-visibility" href="{% url 'url_toggle_visibility' id=link.id %}">
+                            {% if link.is_public %}
                             <i class="fas fa-eye"></i>
-                        </button>
+                            {% else %}
+                            <i class="fas fa-eye-slash"></i>
+                            {% endif %}
+                        </a>
                     </td>
-                    <td><button type="button" class="icon-btn">Edit</button></td>
-                    <td><button type="button" class="icon-btn danger">Delete</button></td>
+                    {% comment %} <td><button type="button" class="icon-btn">Edit</button></td> {% endcomment %}
+                    <td><a href="{% url 'url_delete' id=link.id %}" class="icon-btn danger">Delete</a></td>
                 </tr>
-                <tr>
+                {% endfor %}
+                {% comment %} <tr>
                     <td>sho.rt/brand-kit</td>
                     <td>https://cdn.example.com/resources/brand-guidelines</td>
                     <td>
@@ -55,7 +62,7 @@
                     </td>
                     <td><button type="button" class="icon-btn">Edit</button></td>
                     <td><button type="button" class="icon-btn danger">Delete</button></td>
-                </tr>
+                </tr> {% endcomment %}
             </tbody>
         </table>
     </div>

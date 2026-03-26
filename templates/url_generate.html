@@ -11,19 +11,19 @@
         <span class="chip">Real-time preview</span>
     </div>
 
-    <form class="generate-form" method="post">
+    <form class="generate-form" method="post" action="{% url 'url_generate' %}">
         {% csrf_token %}
         <label for="long-url">Destination URL</label>
         <div class="input-row">
-            <input id="long-url" type="url" name="long_url" placeholder="https://example.com/landing-page">
-            <button class="btn btn-primary" type="button" id="generateBtn">Generate</button>
+            <input id="long-url" type="url" name="long_url" placeholder="https://example.com/landing-page" required>
+            <button class="btn btn-primary" type="submit" id="generateBtn">Generate</button>
         </div>
     </form>
 
     <div class="generated-panel" id="generatedBox">
         <small>Generated short URL</small>
         <div class="generated-url-row">
-            <span id="resultUrl">https://sho.rt/pro-demo</span>
+            <span id="resultUrl">{{ generated_short_url|default:"https://sho.rt/pro-demo" }}</span>
             <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="#resultUrl">Copy</button>
         </div>
     </div>
