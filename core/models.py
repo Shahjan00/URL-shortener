@@ -9,3 +9,8 @@ class Link(models.Model):
     is_public = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    click_count = models.PositiveIntegerField(default=0)
+
+class Click(models.Model):
+    link = models.ForeignKey(Link, on_delete=models.CASCADE)
+    timestamp = models.DateTimeField(auto_now_add=True)

@@ -12,11 +12,8 @@
         </div>
         <div class="stat-content">
             <p>URLs Opened</p>
-            <h2>182,940</h2>
-            <small class="stat-positive">
-                <i class="fas fa-arrow-up"></i>
-                +12.6% last 30 days
-            </small>
+            <h2>{{clicks}}</h2>
+
         </div>
     </article>
     <article class="stat-card">
@@ -25,11 +22,11 @@
         </div>
         <div class="stat-content">
             <p>URLs Generated</p>
-            <h2>2,348</h2>
-            <small class="stat-positive">
+            <h2>{{total_link}}</h2>
+            {% comment %} <small class="stat-positive">
                 <i class="fas fa-arrow-up"></i>
                 +214 this month
-            </small>
+            </small> {% endcomment %}
         </div>
     </article>
     <article class="stat-card">
@@ -38,8 +35,8 @@
         </div>
         <div class="stat-content">
             <p>Active Public</p>
-            <h2>1,640</h2>
-            <small>69.8% visibility ratio</small>
+            <h2>{{public_link}}</h2>
+            {% comment %} <small>69.8% visibility ratio</small> {% endcomment %}
         </div>
     </article>
     <article class="stat-card">
@@ -48,8 +45,8 @@
         </div>
         <div class="stat-content">
             <p>Private URLs</p>
-            <h2>708</h2>
-            <small>Access-controlled links</small>
+            <h2>{{private_link}}</h2>
+            {% comment %} <small>Access-controlled links</small> {% endcomment %}
         </div>
     </article>
 </section>
@@ -59,21 +56,33 @@
         <div class="panel-head">
             <h3>
                 <i class="fas fa-chart-line"></i>
-                Performance Trend
+                Top Performing links
             </h3>
-            <span class="chip">
-                <i class="fas fa-calendar"></i>
-                Last 7 days
-            </span>
+            <span class="chip">URL Performance</span>
         </div>
-        <div class="chart-mock">
-            <span style="height: 46%" data-value="46"></span>
-            <span style="height: 62%" data-value="62"></span>
-            <span style="height: 54%" data-value="54"></span>
-            <span style="height: 78%" data-value="78"></span>
-            <span style="height: 84%" data-value="84"></span>
-            <span style="height: 69%" data-value="69"></span>
-            <span style="height: 92%" data-value="92"></span>
+        <div class="table-wrap">
+            <table class="url-table">
+                <thead>
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>short code</th>
+                        <th>Clicked</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for link in top_links %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ link.short_code }}</td>
+                        <td>{{ link.click_count }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
     </article>
 
@@ -84,12 +93,23 @@
                 Recent Activity
             </h3>
             <a href="{% url 'url_list' %}" class="btn-link">
-                View all
+                View all URL
                 <i class="fas fa-arrow-right"></i>
             </a>
         </div>
         <ul class="activity-feed">
-            {% for link in links %}
+            {% for click in recent_clicks %}
+            <li>
+                <div class="activity-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="activity-content">
+                    <strong>http://127.0.0.1:8000/{{ click.link.short_code }}</strong>
+                </div>
+                <div class="activity-time">{{ click.timestamp|timesince }} ago</div>
+            </li>
+            {% endfor %}
+            {% comment %} {% for link in links %}
             <li>
                 <div class="activity-icon">
                     <i class="fas fa-lock"></i>
@@ -100,7 +120,7 @@
                 </div>
                 <div class="activity-time">2 hours ago</div>
             </li>
-            {% endfor %}
+            {% endfor %} {% endcomment %}
         </ul>
     </article>
 </section>

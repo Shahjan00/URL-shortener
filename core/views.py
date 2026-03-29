@@ -1,10 +1,12 @@
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.shortcuts import redirect, render, get_object_or_404
 from django.views.decorators.http import require_http_methods
-from .models import Link
+from .models import Link, Click
+from django.db.models import F
+from django.db.models import Sum
 
 BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
@@ -99,11 +101,26 @@ def logout_view(request):
 
 @login_required(login_url="login")
 def dashboard(request):
-    links = Link.objects.all().order_by("-created_at")
+    links = Link.objects.filter(user=request.user).order_by("-created_at")
+    total_click = Link.objects.filter(user=request.user).aggregate(Sum('click_count'))['click_count__sum'] or 0
+    total_link = Link.objects.filter(user=request.user).count()
+    public_link = Link.objects.filter(user=request.user, is_public=True).count()
+    private_link = total_link - public_link
+    recent_clicks = Click.objects.filter(link__user=request.user).select_related('link').order_by('-timestamp')[:5]
+    top_links = Link.objects.filter(user=request.user).order_by('-click_count')[:5]   # top 5
+    
+
     return render(
         request,
         "dashboard.html",
-        {"links": links},
+        {"links": links,
+         "clicks" : total_click,
+         "total_link": total_link,
+         "public_link":public_link,
+         "private_link": private_link,
+         "recent_clicks": recent_clicks,
+         "top_links": top_links,
+         },
     )
 
 
@@ -134,6 +151,9 @@ def url_generate(request):
 def red(request, id):
     # link = get_object_or_404(Link, short_code=id)
     link = Link.objects.filter(short_code=id, is_public=True).first()
+    link.click_count = F('click_count') + 1
+    link.save()
+    Click.objects.create(link=link)
     return redirect(link.original_url)
 
 @login_required(login_url="login")
@@ -151,3 +171,33 @@ def url_toggle_visibility(request, id):
     messages.success(request, "URL visibility toggled successfully.")
     return redirect("url_list")
 
+
+@login_required(login_url="login")
+@require_http_methods(["GET", "POST"])
+def settings_view(request):
+    error_message = ""
+    success_message = ""
+
+    if request.method == "POST":
+        new_password = request.POST.get("new_password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+
+        if not new_password or not confirm_password:
+            error_message = "Please fill in both password fields."
+        elif new_password != confirm_password:
+            error_message = "New password and confirm password must match."
+        else:
+            request.user.set_password(new_password)
+            request.user.save()
+            update_session_auth_hash(request, request.user)
+            success_message = "Password updated successfully."
+
+    return render(
+        request,
+        "settings.html",
+        {
+            "email": request.user.email or request.user.username,
+            "error_message": error_message,
+            "success_message": success_message,
+        },
+    )

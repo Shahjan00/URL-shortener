@@ -17,8 +17,8 @@
                 <tr>
                     <th>Source</th>
                     <th>Destination</th>
+                    <th>Clicked</th>
                     <th>Visibility</th>
-                    {% comment %} <th>Edit</th> {% endcomment %}
                     <th>Delete</th>
                 </tr>
             </thead>
@@ -27,6 +27,7 @@
                 <tr>
                     <td>{{ link.short_code }}</td>
                     <td>{{ link.original_url }}</td>
+                    <td>{{link.click_count}}</td>
                     <td>
 
                         <a  class="icon-btn toggle-visibility" href="{% url 'url_toggle_visibility' id=link.id %}">
@@ -37,7 +38,7 @@
                             {% endif %}
                         </a>
                     </td>
-                    {% comment %} <td><button type="button" class="icon-btn">Edit</button></td> {% endcomment %}
+                    
                     <td><a href="{% url 'url_delete' id=link.id %}" class="icon-btn danger">Delete</a></td>
                 </tr>
                 {% endfor %}

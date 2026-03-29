@@ -22,19 +22,19 @@
                 <i class="fas fa-plus-circle"></i>
                 Create New URL
             </a>
-            <a href="#">
+            <a href="{% url 'settings' %}" class="{% block nav_settings %}{% endblock %}">
                 <i class="fas fa-cog"></i>
                 Settings
             </a>
         </nav>
-        <div class="sidebar-note">
+        {% comment %} <div class="sidebar-note">
             <div class="plan-badge">
                 <i class="fas fa-crown"></i>
                 <span>Growth plan</span>
             </div>
             <h4>Pro Workspace</h4>
             <small>2.4M monthly redirects</small>
-        </div>
+        </div> {% endcomment %}
     </aside>
 
     <div class="app-content-wrap">
